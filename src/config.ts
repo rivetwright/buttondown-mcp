@@ -8,7 +8,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
   const apiKey = env.BUTTONDOWN_API_KEY?.trim();
   if (!apiKey) {
     throw new Error(
-      "BUTTONDOWN_API_KEY is not set. Create an API key in Buttondown (Settings > API) and pass it in the MCP server's env.",
+      "BUTTONDOWN_API_KEY is not set. Create an API key in Buttondown under API > Keys (https://buttondown.com/keys) and pass it in the MCP server's env.",
     );
   }
 

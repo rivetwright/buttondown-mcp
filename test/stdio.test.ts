@@ -201,6 +201,8 @@ describe("built server over stdio", () => {
     });
     expect(child.status).toBe(1);
     expect(child.stderr).toContain("BUTTONDOWN_API_KEY");
+    expect(child.stderr).toContain("API > Keys");
+    expect(child.stderr).not.toContain(["Settings", "API"].join(" > "));
     expect(child.stdout).toBe("");
   });
 });
