@@ -27,7 +27,8 @@
     "pretest": "npm run build",
     "test": "vitest run",
     "smoke": "vitest run test/live.test.ts",
-    "gen:types": "openapi-typescript https://raw.githubusercontent.com/buttondown/openapi/5685b034e4a4988f671bf5a5e227280763124ace/openapi.json -o src/generated/buttondown.d.ts"
+    "gen:types": "openapi-typescript https://raw.githubusercontent.com/buttondown/openapi/5685b034e4a4988f671bf5a5e227280763124ace/openapi.json -o src/generated/buttondown.d.ts",
+    "spec:check": "node scripts/spec-check.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
