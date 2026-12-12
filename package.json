@@ -24,7 +24,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "gen:types": "openapi-typescript https://raw.githubusercontent.com/buttondown/openapi/5685b034e4a4988f671bf5a5e227280763124ace/openapi.json -o src/generated/buttondown.d.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -34,6 +35,7 @@
     "@eslint/js": "^10.0.1",
     "@types/node": "^22.0.0",
     "eslint": "^10.17.0",
+    "openapi-typescript": "7.13.0",
     "prettier": "^3.10.2",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.75.0",
