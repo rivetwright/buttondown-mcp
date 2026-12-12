@@ -2,6 +2,10 @@
 
 An MCP server for the Buttondown newsletter API that can read and draft, and can never send.
 
+![Codex using buttondown-mcp to list newsletter issues and save a draft](docs/demo.gif)
+
+_Demo: Codex CLI listing newsletter issues and saving a draft. [Watch the full video](https://github.com/rivetwright/buttondown-mcp/releases/tag/v0.1.1)._
+
 ## Safety design
 
 `create_draft_email` always sends `status: "draft"`. Buttondown's API defaults new emails to `about_to_send`, which sends immediately. A test verifies the draft status on the wire. The tool refuses a response whose status is not `draft`.
