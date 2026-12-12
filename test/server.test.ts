@@ -23,13 +23,38 @@ describe("server", () => {
     await server.close();
   });
 
-  it("lists exactly the four read tools", async () => {
+  it("lists exactly the six default tools", async () => {
     const { tools } = await client.listTools();
     expect(tools.map((tool) => tool.name).sort()).toEqual([
+      "add_subscriber",
+      "create_draft_email",
       "get_email",
       "get_subscriber",
       "list_emails",
       "list_subscribers",
     ]);
+  });
+
+  it("lists exactly the four read tools in read-only mode", async () => {
+    const [serverTransport, clientTransport] = InMemoryTransport.createLinkedPair();
+    const readOnlyServer = createServer({
+      client: new ButtondownClient({ apiKey: "test-key", baseUrl: "https://api.example.test/v1" }),
+      readOnly: true,
+    });
+    const readOnlyClient = new Client({ name: "read-only-test", version: "0.0.0" });
+    try {
+      await readOnlyServer.connect(serverTransport);
+      await readOnlyClient.connect(clientTransport);
+      const { tools } = await readOnlyClient.listTools();
+      expect(tools.map((tool) => tool.name).sort()).toEqual([
+        "get_email",
+        "get_subscriber",
+        "list_emails",
+        "list_subscribers",
+      ]);
+    } finally {
+      await readOnlyClient.close();
+      await readOnlyServer.close();
+    }
   });
 });
