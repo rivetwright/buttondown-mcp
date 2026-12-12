@@ -23,7 +23,7 @@ There is no send, schedule, publish, update, or delete tool. The HTTP client onl
 
 ## Install
 
-You need Node 22+ and a Buttondown API key from **Settings > API** in Buttondown.
+You need Node 22+ and a Buttondown API key from **API > Keys** (https://buttondown.com/keys) in Buttondown.
 
 Run it with npx, no install needed:
 

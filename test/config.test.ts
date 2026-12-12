@@ -3,7 +3,16 @@ import { loadConfig } from "../src/config.js";
 
 describe("loadConfig", () => {
   it("rejects a missing API key", () => {
-    expect(() => loadConfig({})).toThrow("BUTTONDOWN_API_KEY");
+    let message: string | undefined;
+    try {
+      loadConfig({});
+    } catch (error) {
+      if (error instanceof Error) message = error.message;
+    }
+    expect(message).toBe(
+      "BUTTONDOWN_API_KEY is not set. Create an API key in Buttondown under API > Keys (https://buttondown.com/keys) and pass it in the MCP server's env.",
+    );
+    expect(message).not.toContain("Settings");
   });
 
   it("rejects a blank API key", () => {
