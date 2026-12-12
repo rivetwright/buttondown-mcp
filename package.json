@@ -3,16 +3,17 @@
   "version": "0.1.0",
   "description": "MCP server for the Buttondown newsletter API (safe: drafts only, never sends)",
   "license": "MIT",
-  "private": true,
   "type": "module",
   "bin": {
     "buttondown-mcp": "dist/index.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "repository": {
     "type": "git",
@@ -28,7 +29,8 @@
     "test": "vitest run",
     "smoke": "vitest run test/live.test.ts",
     "gen:types": "openapi-typescript https://raw.githubusercontent.com/buttondown/openapi/5685b034e4a4988f671bf5a5e227280763124ace/openapi.json -o src/generated/buttondown.d.ts",
-    "spec:check": "node scripts/spec-check.mjs"
+    "spec:check": "node scripts/spec-check.mjs",
+    "prepublishOnly": "npm run build && npm test"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -43,5 +45,18 @@
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://github.com/rivetwright/buttondown-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/rivetwright/buttondown-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "buttondown",
+    "model-context-protocol",
+    "newsletter"
+  ]
 }

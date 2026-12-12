@@ -23,15 +23,15 @@ There is no send, schedule, publish, update, or delete tool. The HTTP client onl
 
 ## Install
 
-You need Node 20+ and a Buttondown API key from **Settings > API** in Buttondown.
+You need Node 22+ and a Buttondown API key from **Settings > API** in Buttondown.
 
-Not published to npm yet. Until then, clone, `npm ci`, `npm run build` and point your client at `dist/index.js`.
-
-Future npm command:
+Run it with npx, no install needed:
 
 ```sh
 npx -y @rivetwright/buttondown-mcp
 ```
+
+To work from a clone instead, run `npm ci` and `npm run build`, then point your client at `dist/index.js`.
 
 ## Client configuration
 
@@ -41,8 +41,8 @@ Claude Desktop (`claude_desktop_config.json`):
 {
   "mcpServers": {
     "buttondown": {
-      "command": "node",
-      "args": ["/absolute/path/to/buttondown-mcp/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "@rivetwright/buttondown-mcp"],
       "env": { "BUTTONDOWN_API_KEY": "your-api-key" }
     }
   }
@@ -70,6 +70,12 @@ Cursor (`.cursor/mcp.json`):
 | `BUTTONDOWN_API_KEY`   | Required    | Buttondown API key                                                    |
 | `BUTTONDOWN_READ_ONLY` | Optional    | `1`, `true`, or `yes` removes both write tools                        |
 | `BUTTONDOWN_BASE_URL`  | Optional    | API base URL; defaults to `https://api.buttondown.com/v1`. For tests. |
+
+To run in read-only mode, set `BUTTONDOWN_READ_ONLY` to `1` in the client's `env` block. It removes `create_draft_email` and `add_subscriber`, leaving the 4 read tools.
+
+## Troubleshooting
+
+- `create_draft_email` fails with 403 `email_not_confirmed`: Buttondown blocks draft creation until the account email is confirmed. Confirm it from the email Buttondown sent, then retry.
 
 ## Development
 
