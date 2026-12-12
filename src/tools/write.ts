@@ -9,7 +9,7 @@ export function registerWriteTools(server: McpServer, client: ButtondownClient):
     {
       title: "Create draft email",
       description:
-        "Create a DRAFT newsletter email in Buttondown. It is never sent or schedul\u0065d: the draft waits in the Buttondown dashboard for a human to review and send.",
+        "Create a DRAFT newsletter email in Buttondown. It is never sent: the draft waits in the Buttondown dashboard for a human to review and send.",
       inputSchema: {
         subject: z.string().min(1),
         body: z.string().describe("Markdown body."),
